@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS WebView Bridge test</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #f4f4f9; }
+        button { padding: 15px 30px; font-size: 18px; background-color: #007AFF; color: white; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button:active { background-color: #0056b3; }
+        .status { margin-top: 20px; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <h1>Test</h1>
+    
+    <button onclick="callNativeApp()">back to App</button>
+
+    <div id="status" class="status">waiting...</div>
+
+    <script>
+        function callNativeApp() {
+            const payload = {
+                "event": "button_click",
+                "data": "test data",
+                "time": new Date().toLocaleTimeString()
+            };
+
+            if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iosListener) {
+                window.webkit.messageHandlers.iosListener.postMessage(payload);
+                document.getElementById('status').innerText = "Sent to App";
+            } else {
+                alert("Not an iOS WebView environment");
+                document.getElementById('status').innerText = "Failed: non-app environment";
+            }
+        }
+    </script>
+</body>
+</html>
